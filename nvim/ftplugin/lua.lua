@@ -1,4 +1,8 @@
 vim.lsp.config('lua_ls', {
+  on_attach = function(client, bufnr)
+    vim.lsp.completion.enable(true, client.id, bufnr, { autotrigger = true })
+  end,
+
   on_init = function(client)
     if client.workspace_folders then
       local path = client.workspace_folders[1].name
