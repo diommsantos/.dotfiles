@@ -36,7 +36,20 @@ end)
 hl.bind("SUPER+A", hl.dsp.workspace.toggle_special("AI"))
 hl.bind("SUPER+D", hl.dsp.workspace.toggle_special("Debugee"))
 hl.bind("SUPER+M", hl.dsp.workspace.toggle_special("Music"))
-hl.bind("SUPER+C", hl.dsp.workspace.toggle_special("Keyboard"))
+hl.bind("SUPER+C", function()
+  local kws = hl.get_workspace('special:Keyboard')
+  if (not kws) or (hl.get_active_special_workspace() ~= kws and kws.is_empty) then
+    hl.exec_cmd("tecla", {center = true, float = true, workspace = 'special:Keyboard silent'})
+  elseif hl.get_active_special_workspace() == kws then
+    local windows = hl.get_workspace_windows(kws)
+    for _,w in pairs(windows) do
+      if w.class ~= 'org.gnome.Tecla' then
+        hl.dispatch(hl.dsp.window.close({ window = w }))
+      end
+    end
+  end
+  hl.dispatch(hl.dsp.workspace.toggle_special("Keyboard"))
+end)
 
 hl.bind("SUPER + H", hl.dsp.focus({direction = "l"}))
 hl.bind("SUPER + L", hl.dsp.focus({direction = "r"}))

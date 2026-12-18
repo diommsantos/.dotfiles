@@ -1,4 +1,5 @@
 hl.on("hyprland.start", function()
+  hl.workspace_rule({ workspace = 'special:Keyboard', persistent = true })
   hl.exec_cmd("tecla", {center = true, float = true, workspace = 'special:Keyboard silent'})
   hl.exec_cmd("vicinae server")
 end)
