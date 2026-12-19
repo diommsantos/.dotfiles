@@ -35,7 +35,20 @@ end)
 
 hl.bind("SUPER+A", hl.dsp.workspace.toggle_special("AI"))
 hl.bind("SUPER+D", hl.dsp.workspace.toggle_special("Debugee"))
-hl.bind("SUPER+M", hl.dsp.workspace.toggle_special("Music"))
+hl.bind("SUPER+M", function()
+  local mws = hl.get_workspace('special:Music')
+  if (not mws) or (hl.get_active_special_workspace() ~= mws and mws.is_empty) then
+    hl.exec_cmd("spotify-launcher", {fullscreen = true, workspace = 'special:Music silent'})
+  elseif hl.get_active_special_workspace() == mws then
+    local windows = hl.get_workspace_windows(mws)
+    for _,w in pairs(windows) do
+      if w.class ~= 'spotify' then
+        hl.dispatch(hl.dsp.window.close({ window = w }))
+      end
+    end
+  end
+  hl.dispatch(hl.dsp.workspace.toggle_special("Music"))
+end)
 hl.bind("SUPER+C", function()
   local kws = hl.get_workspace('special:Keyboard')
   if (not kws) or (hl.get_active_special_workspace() ~= kws and kws.is_empty) then
