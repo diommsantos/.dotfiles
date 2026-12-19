@@ -1,3 +1,5 @@
+vim.o.shiftwidth = 2
+
 vim.lsp.config('lua_ls', {
   on_attach = function(client, bufnr)
     vim.lsp.completion.enable(true, client.id, bufnr, { autotrigger = true })

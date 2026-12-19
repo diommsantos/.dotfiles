@@ -1,6 +1,11 @@
-vim.opt.number = true
-vim.opt.relativenumber = true
-vim.opt.clipboard = 'unnamedplus'
+vim.o.number = true
+vim.o.relativenumber = true
 
-vim.opt.completeopt = 'menuone,noinsert,popup'
-vim.opt.pumheight = 10
+vim.o.shiftwidth = 4
+vim.o.expandtab = true
+vim.o.softtabstop = -1
+
+vim.o.clipboard = 'unnamedplus'
+
+vim.o.completeopt = 'menuone,noinsert,popup'
+vim.o.pumheight = 10
